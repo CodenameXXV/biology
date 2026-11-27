@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="uk"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Решітка Пеннета — тренажер генетичних задач</title>
+<title>Універсальна решітка Пеннета</title>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#edf3f1;--sf:#fff;--s2:#f3f8f6;--ink:#14261f;--mu:#52675d;--ln:#c9d9d2;--pr:#0d6b57;--on:#fff;--ac:#c42b5f;--cs:62%;--cb:87%;--cd:42%;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -11,88 +11,73 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif}
 .w{max-width:1040px;margin:auto;padding:1rem}
 .ic{width:1.25em;height:1.25em;vertical-align:-.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-header{display:flex;gap:1rem;align-items:center;margin:.5rem 0 1.2rem}
-header .ic{width:3.2rem;height:3.2rem;color:var(--pr)}
-h1{font:700 clamp(1.5rem,4.5vw,2.4rem)/1.1 Unbounded,sans-serif;margin:0}
-header p{margin:.3rem 0 0;color:var(--mu)}
-.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.6rem}
-.tab{display:flex;gap:.7rem;align-items:center;text-align:left;font:inherit;padding:.7rem .9rem;border:2px solid var(--ln);border-radius:14px;background:var(--sf);color:var(--ink);cursor:pointer}
-.tab .ic{width:1.9rem;height:1.9rem}.tab b{display:block}.tab small{color:var(--mu)}
-.tab[aria-pressed=true]{background:var(--pr);border-color:var(--pr);color:var(--on)}.tab[aria-pressed=true] small{color:inherit;opacity:.85}
-.pre{margin:1rem 0 1.6rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;color:var(--mu)}
-.pre button{font:inherit;font-size:.9rem;padding:.3rem .8rem;border-radius:999px;border:1.5px dashed var(--mu);background:none;color:var(--ink);cursor:pointer}
+header{display:flex;gap:1rem;align-items:center;margin:.5rem 0 1.2rem}header .ic{width:3.2rem;height:3.2rem;color:var(--pr)}
+h1{font:700 clamp(1.5rem,4.5vw,2.4rem)/1.1 Unbounded,sans-serif;margin:0}header p{margin:.3rem 0 0;color:var(--mu)}
+.pre{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;color:var(--mu)}
+.pre button,.tk{font:inherit;font-size:.9rem;padding:.25rem .7rem;border-radius:999px;border:1.5px dashed var(--mu);background:none;color:var(--ink);cursor:pointer}
+.vt{display:flex;flex-wrap:wrap;gap:.3rem .6rem;align-items:center;margin:1rem 0 1.5rem;font-weight:600}.vt input{width:1.1rem;height:1.1rem}.vt span{font-weight:400;color:var(--mu);font-size:.9rem}
 .st{position:relative;padding:0 0 1.8rem 3rem}
 .st::before{content:"";position:absolute;left:1.05rem;top:2.4rem;bottom:.2rem;width:2px;background:var(--ln)}.st:last-child::before{display:none}
 .st h2{font:700 1.1rem Unbounded,sans-serif;margin:0 0 .9rem;position:relative;padding-top:.3rem}
 .st h2 b{position:absolute;left:-3rem;top:0;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--pr);color:var(--on);display:grid;place-items:center;font-size:.9rem}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem}
 .fl{display:block;font-weight:600;margin:.6rem 0 .25rem}
 input,textarea,select{font:inherit;padding:.5rem .7rem;border:1.5px solid var(--ln);border-radius:8px;background:var(--sf);color:inherit;width:100%;box-sizing:border-box}
 input[type=checkbox],input[type=range]{width:auto;padding:0}
-.gene{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;align-items:center;padding:.7rem;background:var(--sf);border-left:5px solid var(--pr);border-radius:4px 12px 12px 4px;margin-bottom:.6rem}
-.gene .lt{grid-row:span 2}.gene .lt input{width:3.6rem;text-align:center;font:700 1.5rem Unbounded,sans-serif;padding:.3rem}
-.gene small{color:var(--mu)}
-.ex{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin:.8rem 0}
-.ex label{display:flex;gap:.4rem;align-items:center}.ex select{width:auto}
-.pars{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:.8rem;margin-top:.6rem}
-.par{background:var(--sf);border:1.5px solid var(--ln);border-radius:14px;padding:.8rem}
-.pt{font-weight:700;margin-bottom:.5rem}.sg{margin:.4rem 0;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}.sl{width:100%;font-size:.85rem;color:var(--mu)}
-.seg,.chip{font:600 1.1rem Onest,sans-serif;padding:.35rem .8rem;border:2px solid var(--ln);background:var(--sf);color:var(--ink);cursor:pointer;border-radius:10px}
-.chip{border-radius:999px;min-width:3.4rem;padding:.5rem .9rem;font-size:1.2rem}
-[aria-pressed=true].seg,[aria-pressed=true].chip{border-color:var(--pr);background:color-mix(in srgb,var(--pr) 16%,var(--sf))}
-.chip.good{border-color:#2f9e5b}.chip.bad{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,var(--sf))}
-.pg2{margin-top:.5rem;font-size:1.15rem}
+.pars{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:.8rem}
+.par{background:var(--sf);border:1.5px solid var(--ln);border-radius:14px;padding:.8rem}.pt{font-weight:700;margin-bottom:.4rem}
+.par input{font:600 1.3rem Onest,sans-serif;letter-spacing:.03em}.tks{display:flex;flex-wrap:wrap;gap:.3rem;margin:.5rem 0}
+.pf{min-height:3rem;font-size:1.2rem;margin-top:.3rem}
+.err{color:var(--ac);margin:.5rem 0 0}
+.gene{display:grid;grid-template-columns:auto 1fr 1fr;gap:.2rem .8rem;align-items:center;padding:.6rem .7rem;background:var(--sf);border-left:5px solid var(--pr);border-radius:4px 12px 12px 4px;margin:.5rem 0}
+.gene .lt{font:700 1.3rem Unbounded,sans-serif}.gene small{color:var(--mu);display:block}
 .hap{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15;vertical-align:middle}.hap i{font-style:normal;padding:0 .25em}.hap i:first-child{border-bottom:1.5px solid currentColor}
-.gr{margin-bottom:1rem}.grt{font-weight:600;margin-bottom:.4rem}.chips{display:flex;flex-wrap:wrap;gap:.5rem}
-.fb{margin:.5rem 0 0}.fb.yes{color:#2f9e5b}.fb.no{color:var(--ac)}
-.btn{font:600 1rem Onest,sans-serif;display:inline-flex;gap:.4rem;align-items:center;padding:.55rem 1rem;border-radius:10px;border:2px solid var(--pr);background:var(--pr);color:var(--on);cursor:pointer;margin:.2rem .3rem .2rem 0}
-.btn.o{background:none;color:var(--pr)}
-details{margin-top:.6rem;color:var(--mu)}
+.sp{display:inline-block;width:.45em}
+.gr{margin-bottom:1rem}.grt{font-weight:600;margin-bottom:.4rem}.row{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}.row select{width:auto;min-width:12rem;flex:1;max-width:22rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+.chip{font:600 1.2rem Onest,sans-serif;padding:.4rem .9rem;border:2px solid var(--pr);background:color-mix(in srgb,var(--pr) 14%,var(--sf));color:var(--ink);cursor:pointer;border-radius:16px;text-align:center}.chip small{display:block;font:500 .72rem Onest;color:var(--mu)}
+.btn{font:600 1rem Onest,sans-serif;display:inline-flex;gap:.4rem;align-items:center;padding:.5rem 1rem;border-radius:10px;border:2px solid var(--pr);background:var(--pr);color:var(--on);cursor:pointer}.btn.o{background:none;color:var(--pr)}.btn:disabled{opacity:.45;cursor:default}
+details{margin-top:.8rem;color:var(--mu)}details li{margin:.2rem 0}
 .scroll{overflow-x:auto;max-width:100%}
-.pg{border-collapse:separate;border-spacing:6px;margin:0 auto}
-.pg th,.pg td{text-align:center;min-width:4.2rem;padding:.55rem .5rem;border-radius:10px}
-.gh{background:var(--s2);border:1.5px solid var(--ln);font-size:1.15rem}
-.gh small,.cell small{display:block;font:500 .72rem Onest;color:var(--mu)}
+.pg{border-collapse:separate;border-spacing:6px;margin:0 auto}.pg th,.pg td{text-align:center;min-width:4.2rem;padding:.55rem .5rem;border-radius:10px}
+.gh{background:var(--s2);border:1.5px solid var(--ln);font-size:1.15rem}.gh small,.cell small{display:block;font:500 .72rem Onest;color:var(--mu)}
 .cell{font-size:1.1rem;font-weight:600;background:hsl(var(--h,0) var(--cs) var(--cb));border:1.5px solid hsl(var(--h,0) 40% var(--cd));animation:pop .35s both}
-.cell.bad,.gh.bad{background:transparent;border:2px dashed var(--ac)}
-@keyframes pop{from{transform:scale(.6);opacity:0}}
-@media(prefers-reduced-motion:reduce){.cell{animation:none}}
+@keyframes pop{from{transform:scale(.6);opacity:0}}@media(prefers-reduced-motion:reduce){.cell{animation:none}}
 .corner{color:var(--mu);font-size:.95rem}
 .sw{display:inline-block;width:.9rem;height:.9rem;border-radius:4px;background:hsl(var(--h) var(--cs) var(--cb));border:1.5px solid hsl(var(--h) 40% var(--cd));margin-right:.4rem;vertical-align:-1px}
 .leg{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:.8rem;font-size:.95rem}
 .tb{width:100%;border-collapse:collapse;margin:.4rem 0}.tb th,.tb td{padding:.45rem .6rem;border-bottom:1px solid var(--ln);text-align:left}.tb th{color:var(--mu);font-weight:600}
 .empty,.lock{color:var(--mu);margin:0}.rt{margin:.4rem 0 1rem}
-#sol{background:var(--sf);border:1.5px solid var(--ln);border-radius:14px;padding:.4rem 1.2rem 1rem}
-#sol h3{font:700 1rem Unbounded,sans-serif;margin:1.1rem 0 .4rem}#sol li{margin:.35rem 0}
-.ans{border-left:5px solid var(--ac);padding:.5rem .9rem;background:var(--s2);border-radius:4px 10px 10px 4px}
-.cond{white-space:pre-wrap;font-style:italic;margin:.3rem 0}
-.vt{display:flex;flex-wrap:wrap;gap:.3rem .6rem;align-items:center;margin:1rem 0 0;font-weight:600}.vt input{width:1.1rem;height:1.1rem}.vt span{font-weight:400;color:var(--mu);font-size:.9rem}
-.vis{display:block;height:56px;width:auto;margin:.3rem auto 0;color:var(--ink)}.par .vis{height:76px;margin:.6rem 0 0}.chip .vis{height:46px}.chip:has(.vis){border-radius:16px}
+.box{background:var(--sf);border:1.5px solid var(--ln);border-radius:14px;padding:.4rem 1.2rem 1rem;margin-bottom:1rem}
+.box h3{font:700 1rem Unbounded,sans-serif;margin:1.1rem 0 .4rem}.box li{margin:.35rem 0}
+.ans{border-left:5px solid var(--ac);padding:.5rem .9rem;background:var(--s2);border-radius:4px 10px 10px 4px}.cond{white-space:pre-wrap;font-style:italic;margin:.3rem 0}
+.vis{display:block;height:56px;width:auto;margin:.3rem auto 0;color:var(--ink)}.par .vis{height:76px;margin:.6rem 0 0}.chip .vis{height:46px}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-@media(max-width:560px){.st{padding-left:2.7rem}.st h2 b{left:-2.7rem}.st::before{left:1.05rem}}
+@media(max-width:560px){.st{padding-left:2.7rem}.st h2 b{left:-2.7rem}.gene{grid-template-columns:1fr 1fr}.gene .lt{grid-column:span 2}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-dna" viewBox="0 0 24 24"><path d="M6 2c0 7 12 8 12 10s-12 3-12 10M18 2c0 7-12 8-12 10s12 3 12 10M8 6h8M7 18h10M6.5 12h11"/></symbol>
-<symbol id="i-one" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="20" rx="3"/><path d="M9 9h6M9 15h6"/></symbol>
-<symbol id="i-two" viewBox="0 0 24 24"><rect x="3" y="2" width="6" height="20" rx="3"/><rect x="15" y="2" width="6" height="20" rx="3"/><path d="M3 9h6M15 15h6"/></symbol>
-<symbol id="i-link" viewBox="0 0 24 24"><rect x="7" y="2" width="6" height="20" rx="3"/><path d="M7 8h6M7 16h6M17 8h2v8h-2"/></symbol>
-<symbol id="i-sex" viewBox="0 0 24 24"><path d="M2 4l8 16M10 4L2 20M14 4l4 7M22 4l-4 7M18 11v9"/></symbol>
-<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
 <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
-<symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 </defs></svg>
 <div class="w">
-<header><svg class="ic"><use href="#i-dna"/></svg><div><h1>Решітка Пеннета</h1><p>Від умови задачі до відповіді: оберіть гамети, заповніть решітку й отримайте розв’язання з імовірностями.</p></div></header>
-<nav class="tabs" id="tabs" aria-label="Тип задачі"></nav>
-<label class="vt"><input type="checkbox" id="vis"> Схематичний режим: показувати хромосоми <span id="vl" hidden>Смужка — ген: залита — домінантний алель, порожня — рецесивний.</span></label>
+<header><svg class="ic"><use href="#i-dna"/></svg><div><h1>Універсальна решітка Пеннета</h1><p>Один шаблон для будь-якої генетичної задачі: запишіть генотипи батьків — решітка й розв’язок збудуються самі.</p></div></header>
 <div class="pre" id="pre"></div>
+<label class="vt"><input type="checkbox" id="vis"> Схематичний режим: показувати хромосоми <span id="vl" hidden>Смужка — ген: залита — домінантний алель, порожня — рецесивний.</span></label>
 <main>
-<section class="st"><h2><b>1</b>Дано</h2><div id="given"></div></section>
-<section class="st"><h2><b>2</b>Гамети</h2><div id="gam"></div></section>
-<section class="st"><h2><b>3</b>Решітка Пеннета</h2><div id="grid"></div></section>
-<section class="st"><h2><b>4</b>Генотипи та фенотипи</h2><div id="ana"></div></section>
-<section class="st"><h2><b>5</b>Розв’язання і відповідь</h2><div id="sol"></div></section>
+<section class="st"><h2><b>1</b>Дано</h2>
+<label class="fl" for="cond">Умова задачі</label><textarea id="cond" rows="4" placeholder="Запишіть умову задачі…"></textarea>
+<label class="fl" for="q">Знайти</label><input id="q" placeholder="Що потрібно визначити?"></section>
+<section class="st"><h2><b>2</b>Батьківські особини (P)</h2>
+<div class="pars" id="pars"></div><p class="err" id="perr" role="alert"></p>
+<div id="rr" class="row" hidden><label for="r"><b>Частота кросинговеру</b></label><input type="range" id="r" min="0" max="50" step="1" value="15"><output id="ro">15%</output></div>
+<div id="names"></div>
+<details><summary>Як записувати генотипи</summary><ul><li>Велика літера — домінантний алель, мала — рецесивний: <b>Aa</b>, <b>AA</b>, <b>aa</b>. Дві пари генів: <b>AaBb</b>.</li><li>Зчеплені гени (одна хромосома): <b>AB/ab</b> (цис) або <b>Ab/aB</b> (транс).</li><li>Статеві хромосоми: <b>XX</b>, <b>XY</b>, <b>ZZ</b>, <b>ZW</b>. Ген на X: <b>XDXd</b>, <b>XDY</b> (літери X, Y, Z, W для генів не використовуються).</li><li>Різні хромосомні пари розділяйте пробілом: <b>Aa XDXd</b> × <b>Aa XDY</b>. Набір генів у батьків має збігатися.</li></ul></details></section>
+<section class="st"><h2><b>3</b>Гамети (G)</h2><div id="gam"></div></section>
+<section class="st"><h2><b>4</b>Решітка Пеннета</h2><div id="grid"></div><div id="ana"></div></section>
+<section class="st"><h2><b>5</b>Відповідь</h2><div class="box" id="sol"></div>
+<button class="btn o" data-act="copy" id="cp"><svg class="ic"><use href="#i-copy"/></svg> Копіювати</button>
+</section>
 </main></div>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -100,126 +85,135 @@ const ic=n=>`<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`,gcd
 const pc=p=>(Math.round(p*10000)/100).toString().replace('.',',')+'%';
 const frac=p=>{for(let d=1;d<=64;d++){const x=p*d;if(Math.abs(x-Math.round(x))<1e-6)return d===1?String(Math.round(x)):Math.round(x)+'/'+d}return pc(p)};
 const ratio=ps=>{const I=ps.map(p=>Math.round(p*10000)),g=I.reduce(gcd),R=I.map(x=>x/g);return Math.max(...R)<=64?R.join(' : '):''};
-const MODES=[['mono','Моногібридне','Одна пара ознак','one'],['di','Дигібридне','Незалежне комбінування','two'],['link','Зчеплене успадкування','Кросинговер','link'],['sex','Стать і зчеплення зі статтю','Системи XY та ZW','sex']];
+const lock=m=>`<p class="lock">${ic('bulb')} ${m}</p>`;
 const PRE=[
-{n:'Горох: Aa × Aa',m:'mono',g:[['A','жовте насіння','зелене насіння']],p:[['Dd'],['Dd']],c:'У гороху жовтий колір насіння домінує над зеленим. Схрестили дві гетерозиготні рослини.',q:'Яка частка нащадків матиме зелене насіння?'},
-{n:'Горох: AaBb × AaBb',m:'di',g:[['A','жовте насіння','зелене насіння'],['B','гладеньке','зморшкувате']],p:[['Dd','Dd'],['Dd','Dd']],c:'У гороху жовте (A) і гладеньке (B) насіння домінують. Схрестили дигетерозиготні рослини.',q:'Імовірність появи зелених зморшкуватих горошин?'},
-{n:'Дрозофіла: кросинговер',m:'link',g:[['B','сіре тіло','чорне тіло'],['V','нормальні крила','зачаткові крила']],p:[['Dd','Dd','cis'],['dd','dd']],r:17,c:'У дрозофіли гени сірого тіла (B) і нормальних крил (V) зчеплені. Самку BV/bv схрестили із самцем bv/bv. Кросинговер — 17%.',q:'Яка частка мух із сірим тілом і зачатковими крилами?'},
-{n:'Дальтонізм (X)',m:'sex',g:[['D','нормальний зір','дальтонізм']],p:[['Dd'],['D']],c:'Дальтонізм — рецесивна ознака, зчеплена з X-хромосомою. Здорова жінка-носій вийшла заміж за здорового чоловіка.',q:'Імовірність народження хлопчика-дальтоніка?'},
-{n:'Лише стать (XX × XY)',m:'sex',sg:false,g:[],p:[[],[]],c:'Визначте співвідношення статей серед нащадків.',q:'Імовірність народження дівчинки?'}];
-let S;
-let VIS=false;const GC=['#0d8f74','#d9822b'];
-function chr(g,idx,x,t){const h=t==='Y'||t==='W'?26:46,w=12;let s=`<rect x="${x}" y="2" width="${w}" height="${h}" rx="6" fill="var(--s2)" stroke="currentColor" stroke-width="1.5"/>`;
- idx.forEach((i,k)=>{const y=idx.length>1?11+k*16:16,d=g.a[i]==='D';s+=`<rect x="${x}" y="${y}" width="${w}" height="7" fill="${d?GC[i]:'none'}" stroke="${GC[i]}" stroke-width="1.5"/><text x="${x+w+3}" y="${y+7}" font-size="11" fill="currentColor">${al(i,g.a[i])}</text>`});
- if(t)s+=`<text x="${x+w/2}" y="${h+16}" text-anchor="middle" font-size="11" fill="currentColor">${t}</text>`;return s}
-function svgChr(cs){const m=S.mode,U=m==='di'?[[0],[1]]:m==='link'?[[0,1]]:[[0]];let x=2,s='';
- U.forEach(u=>{cs.forEach(c=>{s+=chr(c,m==='sex'?(c.a[0]!=null?[0]:[]):u,x,c.s||'');x+=30});x+=8});return `<svg class="vis" viewBox="0 0 ${x} 70" aria-hidden="true">${s}</svg>`}
-const zs=x=>S.mode==='sex'?[x.r,x.c].sort((a,b)=>(a.s===het()?1:0)-(b.s===het()?1:0)):[x.r,x.c];
-const nG=()=>S.mode==='mono'?1:S.mode==='sex'?(S.sexGene?1:0):2;
-function fresh(m,o){return{mode:m,g:o?o.g:[{L:'A',dom:'домінантна ознака',rec:'рецесивна ознака'},{L:'B',dom:'домінантна ознака 2',rec:'рецесивна ознака 2'}],p:[{a:'Dd',b:'Dd',ph:'cis'},{a:m==='sex'?'D':'Dd',b:'Dd',ph:'cis'}],r:o?o.r:15,sys:o?o.sys:'XY',sexGene:o?o.sexGene:true,cond:o?o.cond:'',q:o?o.q:'',sel:[[],[]],pick:{},checked:false}}
-const reset=()=>{S.sel=[[],[]];S.checked=false;S.pick={}};
-const al=(i,a)=>a==null?'':a==='D'?S.g[i].L.toUpperCase():S.g[i].L.toLowerCase();
-const homo=()=>S.sys==='XY'?'X':'Z',het=()=>S.sys==='XY'?'Y':'W';
-const gk=g=>(g.s||'')+g.a.map(x=>x==null?'':x).join('');
-const sym=pi=>S.mode==='sex'&&S.sys==='ZW'?['♂','♀'][pi]:['♀','♂'][pi];
-const pname=pi=>S.mode==='sex'?(S.sys==='XY'?['Мати (XX)','Батько (XY)']:['Самець (ZZ)','Самка (ZW)'])[pi]:['Материнська форма','Батьківська форма'][pi];
-const nm=(i,d)=>(d?S.g[i].dom:S.g[i].rec)||('ознака '+al(i,d?'D':'d'));
-function chrs(pi){const p=S.p[pi],n=nG();
- if(S.mode==='sex'){const H=homo();return pi===0?[{s:H,a:n?[p.a[0]]:[]},{s:H,a:n?[p.a[1]]:[]}]:[{s:H,a:n?[p.a]:[]},{s:het(),a:n?[null]:[]}]}
- if(S.mode==='link'&&p.a==='Dd'&&p.b==='Dd')return p.ph==='cis'?[{a:['D','D']},{a:['d','d']}]:[{a:['D','d']},{a:['d','D']}];
- const c1={a:[p.a[0]]},c2={a:[p.a[1]]};if(n>1){c1.a.push(p.b[0]);c2.a.push(p.b[1])}return[c1,c2]}
-function gam(pi){const[c1,c2]=chrs(pi),M={},add=(g,w)=>{g.w=w;const k=gk(g);if(M[k])M[k].w+=w;else M[k]=g};
- if(S.mode==='di'){for(const x of[0,1])for(const y of[0,1])add({a:[(x?c2:c1).a[0],(y?c2:c1).a[1]]},.25)}
- else if(S.mode==='link'){const r=S.r/100;add({a:[...c1.a]},(1-r)/2);add({a:[...c2.a]},(1-r)/2);add({a:[c1.a[0],c2.a[1]]},r/2);add({a:[c2.a[0],c1.a[1]]},r/2)}
- else{add({s:c1.s,a:c1.a},.5);add({s:c2.s,a:c2.a},.5)}
- return Object.values(M).filter(g=>g.w>1e-9).sort((a,b)=>gk(a)<gk(b)?-1:1)}
-function cand(){const n=nG();if(S.mode==='sex'){const H=homo();return n?[{s:H,a:['D']},{s:H,a:['d']},{s:het(),a:[null]}]:[{s:H,a:[]},{s:het(),a:[]}]}
- if(n===1)return[{a:['D']},{a:['d']}];const L=[];for(const x of'Dd')for(const y of'Dd')L.push({a:[x,y]});return L}
-const gl=g=>g.s?g.s+(g.a[0]!=null?`<sup>${al(0,g.a[0])}</sup>`:''):g.a.map((x,i)=>al(i,x)).join('');
-const hapl=(x,y)=>`<span class="hap">${[x,y].map(h=>`<i>${h.split('').map((c,i)=>al(i,c)).join('')}</i>`).join('')}</span>`;
-function geno(c1,c2){const n=nG();
- if(S.mode==='sex'){const rk=g=>g.s===het()?1:0,t=[c1,c2].sort((x,y)=>rk(x)-rk(y)||((x.a[0]||'')<(y.a[0]||'')?-1:(x.a[0]||'')>(y.a[0]||'')?1:0));return{k:t.map(gk).join('/'),h:t.map(gl).join('')}}
- if(S.mode==='link'){const hs=[c1,c2].map(c=>c.a.join('')).sort();return{k:hs.join('/'),h:hapl(hs[0],hs[1])}}
- let k=[],h='';for(let i=0;i<n;i++){const a=[c1.a[i],c2.a[i]].sort();k.push(a.join(''));h+=a.map(x=>al(i,x)).join('')}return{k:k.join('/'),h}}
-function phen(c1,c2){const n=nG();let k='',t=[];for(let i=0;i<n;i++){const d=c1.a[i]==='D'||c2.a[i]==='D';k+=d?'D':'d';t.push(esc(nm(i,d)))}
- let h=t.join(', ');if(S.mode==='sex'){const hh=[c1,c2].some(c=>c.s===het()),f=(S.sys==='XY')!==hh?'f':'m';k=f+k;h=(f==='f'?'♀ ':'♂ ')+(n?h:f==='f'?'жіноча стать':'чоловіча стать')}return{k,h}}
-const pgeno=pi=>geno(...chrs(pi)).h;
-const okSet=pi=>gam(pi).map(gk).sort().join('|')===S.sel[pi].slice().sort().join('|');
-function sel(pi){const K=Object.fromEntries(gam(pi).map(g=>[gk(g),g]));return cand().filter(c=>S.sel[pi].includes(gk(c))).map(c=>K[gk(c)]||{...c,w:0,bad:1})}
-function build(){const R=sel(0),C=sel(1),full=okSet(0)&&okSet(1),P={},Gn={};
- const cells=R.map(r=>C.map(c=>({r,c,g:geno(r,c),f:phen(r,c),p:r.w*c.w,bad:r.bad||c.bad})));
- cells.flat().forEach(x=>{if(x.bad)return;(Gn[x.g.k]??={h:x.g.h,k:x.g.k,p:0}).p+=x.p;(P[x.f.k]??={k:x.f.k,h:x.f.h,p:0,gs:{}}).p+=x.p;P[x.f.k].gs[x.g.k]=x.g.h});
- const pk=Object.keys(P).sort();pk.forEach((k,i)=>P[k].i=i);return{R,C,full,cells,P,pk,G:Object.values(Gn).sort((a,b)=>a.k<b.k?-1:1)}}
-const hue=i=>(i*53+150)%360,lock=m=>`<p class="lock">${ic('bulb')} ${m}</p>`;
-
-function renderTabs(){$('#tabs').innerHTML=MODES.map(m=>`<button class="tab" data-act="mode" data-m="${m[0]}" aria-pressed="${S.mode===m[0]}">${ic(m[3])}<span><b>${m[1]}</b><small>${m[2]}</small></span></button>`).join('');
- $('#pre').innerHTML='Приклади задач:'+PRE.map((x,i)=>`<button data-act="pre" data-i="${i}">${x.n}</button>`).join('')}
-function buildGiven(){const n=nG();let ex='';
- if(S.mode==='sex')ex=`<div class="ex"><label>Визначення статі <select id="sys"><option value="XY"${S.sys==='XY'?' selected':''}>XY (ссавці, дрозофіла): ♀ XX, ♂ XY</option><option value="ZW"${S.sys==='ZW'?' selected':''}>ZW (птахи, метелики): ♂ ZZ, ♀ ZW</option></select></label><label><input type="checkbox" id="sg"${S.sexGene?' checked':''}> ознака зчеплена зі статевою хромосомою</label></div>`;
- if(S.mode==='link')ex=`<div class="ex"><label for="r">Частота кросинговеру</label><input type="range" id="r" min="0" max="50" step="1" value="${S.r}"><output id="ro">${S.r}%</output></div>`;
- let genes='';for(let i=0;i<n;i++)genes+=`<div class="gene"><span class="lt"><input id="L${i}" maxlength="1" value="${esc(S.g[i].L)}" aria-label="Буква гена ${i+1}"></span><label><small>домінантна ознака</small><input id="d${i}" value="${esc(S.g[i].dom)}"></label><label><small>рецесивна ознака</small><input id="e${i}" value="${esc(S.g[i].rec)}"></label></div>`;
- $('#given').innerHTML=`<div class="cols"><div><label class="fl" for="cond">Умова задачі</label><textarea id="cond" rows="4" placeholder="Запишіть умову задачі…">${esc(S.cond)}</textarea><label class="fl" for="q">Знайти</label><input id="q" value="${esc(S.q)}" placeholder="Що потрібно визначити?"></div><div><span class="fl">Гени й ознаки</span>${genes||'<p class="empty">Для цієї задачі гени не потрібні: розглядаємо лише стать.</p>'}</div></div>${ex}<div class="pars" id="pars"></div>`;
- pars()}
-const olab=(pi,i,v)=>S.mode==='sex'&&nG()?(pi===0?`X<sup>${al(0,v[0])}</sup>X<sup>${al(0,v[1])}</sup>`:`${homo()}<sup>${al(0,v)}</sup>${het()}`):v.split('').map(x=>al(i,x)).join('');
-function pars(){const f=document.activeElement&&document.activeElement.id,n=nG();let h='';
- for(const pi of[0,1]){const p=S.p[pi],opts=S.mode==='sex'&&pi===1?['D','d']:['DD','Dd','dd'];
-  const grp=(fl,i)=>`<div class="sg"><span class="sl">Генотип за геном ${al(i,'D')}${al(i,'d')}</span>${opts.map(v=>`<button class="seg" id="sg${pi}${fl}${v}" data-act="seg" data-p="${pi}" data-f="${fl}" data-v="${v}" aria-pressed="${p[fl]===v}">${olab(pi,i,v)}</button>`).join('')}</div>`;
-  h+=`<div class="par"><div class="pt">${sym(pi)} ${pname(pi)}</div>${n?grp('a',0):''}${n>1?grp('b',1):''}`;
-  if(S.mode==='link'&&p.a==='Dd'&&p.b==='Dd')h+=`<div class="sg"><span class="sl">Розташування алелів у хромосомах</span>${['cis','trans'].map(v=>`<button class="seg" id="sg${pi}ph${v}" data-act="seg" data-p="${pi}" data-f="ph" data-v="${v}" aria-pressed="${p.ph===v}">${v==='cis'?hapl('DD','dd')+' цис':hapl('Dd','dD')+' транс'}</button>`).join('')}</div>`;
-  h+=`<div class="pg2">Генотип: <b>${pgeno(pi)}</b></div>${VIS?svgChr(chrs(pi)):''}</div>`}
- $('#pars').innerHTML=h;if(f&&$('#'+f))$('#'+f).focus()}
-const HINT={mono:'Кожна гамета отримує по одному алелю з пари: Aa → A і a (по 50%), AA → лише A.',di:'Гени успадковуються незалежно: гамети — усі поєднання алелів двох генів (AaBb → AB, Ab, aB, ab по 25%).',link:'Гени в одній хромосомі: гамети — набір алелів хромосоми. Некросоверних гамет (100 − r)/2 % кожного типу, кросоверних — r/2 %.',sex:'Гомогаметна стать дає однакові гамети за статевою хромосомою; гетерогаметна — два типи (X і Y, або Z і W). Y та W алелів гена не несуть.'};
-function renderGam(){const C=cand();let h='<p style="margin-top:0">Для кожного з батьків позначте гамети, які він утворює. Решітка заповнюється автоматично.</p>';
- for(const pi of[0,1]){const K=gam(pi).map(gk),s=S.sel[pi];
-  h+=`<div class="gr"><div class="grt">${sym(pi)} ${pname(pi)}, ${pgeno(pi)}</div><div class="chips">`+C.map(c=>{const k=gk(c),on=s.includes(k);return`<button class="chip${S.checked&&on?(K.includes(k)?' good':' bad'):''}" data-act="chip" data-p="${pi}" data-k="${k}" aria-pressed="${on}">${gl(c)}${VIS?svgChr([c]):''}</button>`}).join('')+'</div>';
-  if(S.checked){const ex=s.filter(k=>!K.includes(k)).length,ms=K.filter(k=>!s.includes(k)).length;h+=ex||ms?`<p class="fb no">${ex?`Зайвих гамет: ${ex}. `:''}${ms?`Бракує гамет: ${ms}.`:''}</p>`:`<p class="fb yes">${ic('check')} Гамети визначено правильно</p>`}h+='</div>'}
- h+=`<button class="btn" data-act="check">${ic('check')} Перевірити гамети</button><button class="btn o" data-act="show">${ic('bulb')} Показати правильні</button><button class="btn o" data-act="clear">${ic('reset')} Очистити</button><details><summary>Підказка</summary>${HINT[S.mode]}</details>`;
- $('#gam').innerHTML=h}
-function renderGrid(B){const el=$('#grid');
- if(!B.R.length||!B.C.length){el.innerHTML='<p class="empty">Оберіть гамети обох батьків у кроці 2 — комірки решітки з’являться тут.</p>';return}
- let h=`<div class="scroll"><table class="pg"><tr><th class="corner">${sym(0)}↓ ${sym(1)}→</th>`+B.C.map(g=>`<th class="gh${g.bad?' bad':''}">${gl(g)}${VIS?svgChr([g]):''}${B.full?`<small>${pc(g.w)}</small>`:''}</th>`).join('')+'</tr>';
- B.R.forEach((r,i)=>{h+=`<tr><th class="gh${r.bad?' bad':''}">${gl(r)}${VIS?svgChr([r]):''}${B.full?`<small>${pc(r.w)}</small>`:''}</th>`+B.cells[i].map(x=>{const q=B.P[x.f.k];return`<td class="cell${x.bad||!q?' bad':''}" style="--h:${q?hue(q.i):0}"><span>${x.g.h}</span>${VIS?svgChr(zs(x)):''}${S.mode==='link'&&B.full?`<small>${pc(x.p)}</small>`:''}</td>`}).join('')+'</tr>'});
- h+='</table></div>';if(B.full)h+='<div class="leg">'+B.pk.map(k=>`<span><i class="sw" style="--h:${hue(B.P[k].i)}"></i>${B.P[k].h}</span>`).join('')+'</div>';else h+=`<p class="fb no">Є помилкові або відсутні гамети — виправте їх у кроці 2.</p>`;
+{n:'Моногібрид Aa × Aa',gt:['Aa','Aa'],nm:{a:['жовте насіння','зелене насіння']},c:'У гороху жовтий колір насіння домінує над зеленим. Схрестили дві гетерозиготні рослини.',q:'Яка частка нащадків матиме зелене насіння?'},
+{n:'Дигібрид AaBb × AaBb',gt:['AaBb','AaBb'],nm:{a:['жовте насіння','зелене насіння'],b:['гладеньке','зморшкувате']},c:'У гороху жовте (A) і гладеньке (B) насіння домінують. Схрестили дигетерозиготні рослини.',q:'Імовірність появи зелених зморшкуватих горошин?'},
+{n:'Зчеплення BV/bv × bv/bv',gt:['BV/bv','bv/bv'],r:17,nm:{b:['сіре тіло','чорне тіло'],v:['нормальні крила','зачаткові крила']},c:'У дрозофіли гени сірого тіла (B) і нормальних крил (V) зчеплені. Самку BV/bv схрестили із самцем bv/bv. Кросинговер — 17%.',q:'Яка частка мух із сірим тілом і зачатковими крилами?'},
+{n:'Дальтонізм XDXd × XDY',gt:['XDXd','XDY'],nm:{d:['нормальний зір','дальтонізм']},c:'Дальтонізм — рецесивна ознака, зчеплена з X-хромосомою. Здорова жінка-носій вийшла заміж за здорового чоловіка.',q:'Імовірність народження хлопчика-дальтоніка?'},
+{n:'Лише стать XX × XY',gt:['XX','XY'],nm:{},c:'Визначте співвідношення статей серед нащадків.',q:'Імовірність народження дівчинки?'},
+{n:'Комбіноване Aa XDXd × Aa XDY',gt:['Aa XDXd','Aa XDY'],nm:{a:['карі очі','блакитні очі'],d:['нормальний зір','дальтонізм']},c:'Кароока жінка з нормальним зором (гетерозиготна за обома ознаками) і кароокий чоловік із нормальним зором (гетерозиготний за кольором очей).',q:'Імовірність народження блакитноокого сина-дальтоніка?'}];
+const TOK=['Aa','AA','aa','AaBb','AB/ab','XDXd','XDY','XX','XY'];
+let S={cond:'',q:'',gt:['',''],names:{},r:15,sel:[[],[]],pick:{}},VIS=false,PU=[[],[]],PA=null,ERR=[],GL=[],NS=null;
+const reset=()=>{S.sel=[[],[]];S.pick={}};
+/* ---------- розбір генотипів ---------- */
+function parse(txt){const U=[],err=[];
+ for(const ch of txt.replace(/[\^()_]/g,'').split(/[\s,;]+/).filter(Boolean)){
+  if(/^[XYZW]/.test(ch)){const m=[...ch.matchAll(/([XZ])([A-Va-v]?)|([YW])/g)];
+   if(m.map(x=>x[0]).join('')!==ch||m.length!==2){err.push(`«${ch}» — статевий набір має складатися з двох хромосом (XX, XY, ZZ, ZW); різні пари розділяйте пробілом`);continue}
+   const c=m.map(x=>x[3]?{s:x[3],a:null}:{s:x[1],a:x[2]||null}).sort((a,b)=>('YW'.includes(a.s)?1:0)-('YW'.includes(b.s)?1:0)),k=c.map(x=>x.s).join('');
+   if(!['XX','XY','ZZ','ZW'].includes(k)){err.push(`«${ch}» — очікується XX, XY, ZZ або ZW`);continue}
+   U.push({t:'s',sys:k[0]==='X'?'XY':'ZW',c,k:'s'})}
+  else if(ch.includes('/')){const h=ch.split('/');
+   if(h.length!==2||h[0].length!==2||h[1].length!==2||!/^[A-Va-v]{4}$/.test(h.join(''))||h[0].toLowerCase()!==h[1].toLowerCase()){err.push(`«${ch}» — зчеплення записуйте як AB/ab або Ab/aB (два гени)`);continue}
+   U.push({t:'h',h:[h[0].split(''),h[1].split('')],genes:h[0].toLowerCase().split(''),k:'h:'+h[0].toLowerCase()})}
+  else{if(!/^[A-Va-v]+$/.test(ch)||ch.length%2){err.push(`«${ch}» — кожен ген записується двома алелями (Aa); статеві хромосоми — X, Y, Z, W`);continue}
+   for(let i=0;i<ch.length;i+=2){const a=ch[i],b=ch[i+1];if(a.toLowerCase()!==b.toLowerCase()){err.push(`«${a}${b}» — алелі одного гена мають бути однією літерою (Aa). Для зчеплення пишіть AB/ab`);continue}U.push({t:'g',al:[a,b],genes:[a.toLowerCase()],k:'g:'+a.toLowerCase()})}}}
+ return{U,err}}
+function analyze(){const R=[0,1].map(i=>parse(S.gt[i]));ERR=R.flatMap((r,i)=>r.err.map(e=>`P${i+1}: ${e}`));PU=R.map(r=>r.err.length?[]:r.U);PA=null;
+ const[A,B]=PU;if(!ERR.length&&A.length&&B.length){const ka=A.map(u=>u.k),kb=B.map(u=>u.k);
+  if(new Set(ka).size<ka.length||new Set(kb).size<kb.length)ERR.push('Той самий ген записано двічі в одному генотипі.');
+  else if(ka.slice().sort().join()!==kb.slice().sort().join())ERR.push('Набір генів і хромосом у батьків має збігатися: наприклад, Aa × aa, AB/ab × ab/ab, XDXd × XDY.');
+  else{const B2=ka.map(k=>B.find(u=>u.k===k)),sa=A.find(u=>u.t==='s'),sb=B2.find(u=>u.t==='s');if(sa&&sb&&sa.sys!==sb.sys)ERR.push('Різні системи статі (XY та ZW).');else{PU=[A,B2];PA=PU}}}
+ GL=PA?[...new Set(PU.flatMap(U=>U.flatMap(u=>u.t==='s'?u.c.filter(c=>c.a).map(c=>c.a.toLowerCase()):u.genes)))]:[];
+ if(PA&&PA.some(U=>gams(U).length>16)){ERR.push('Забагато типів гамет (понад 16).');PA=null;GL=[]}}
+/* ---------- гамети й зиготи ---------- */
+const pl=(p,H)=>p.al?[].concat(p.al).join(''):(p.c.a?(H?`${p.c.s}<sup>${p.c.a}</sup>`:p.c.s+'^'+p.c.a):p.c.s);
+const pk=p=>p.k+pl(p),gl=(g,H)=>g.parts.map(p=>pl(p,H)).join(H?'<span class="sp"></span>':' ');
+function ugam(u){const M={},add=(p,w)=>{const k=pk(p);if(M[k])M[k].w+=w;else M[k]={p,w}};
+ if(u.t==='g')u.al.forEach(a=>add({k:u.k,al:a},.5));
+ else if(u.t==='h'){const r=S.r/100,[a,b]=u.h;add({k:u.k,al:[...a]},(1-r)/2);add({k:u.k,al:[...b]},(1-r)/2);add({k:u.k,al:[a[0],b[1]]},r/2);add({k:u.k,al:[b[0],a[1]]},r/2)}
+ else u.c.forEach(c=>add({k:'s',c},.5));return Object.values(M).filter(x=>x.w>1e-9)}
+function gams(U){let L=[{parts:[],w:1}];U.forEach(u=>{const G=ugam(u),N=[];L.forEach(x=>G.forEach(y=>N.push({parts:[...x.parts,y.p],w:x.w*y.w})));L=N});
+ return L.map(g=>({...g,key:g.parts.map(pk).join('|')})).sort((a,b)=>a.key<b.key?-1:1)}
+const up=u=>u.t==='g'?[{k:u.k,al:u.al[0]},{k:u.k,al:u.al[1]}]:u.t==='h'?[{k:u.k,al:u.h[0]},{k:u.k,al:u.h[1]}]:[{k:'s',c:u.c[0]},{k:'s',c:u.c[1]}];
+const rk=c=>'YW'.includes(c.s)?1:0;
+function geno(pairs){const k=[],h=[],t=[];pairs.forEach(([p,q])=>{
+ if(p.c){const cs=[p.c,q.c].sort((a,b)=>rk(a)-rk(b)||((a.a||'')<(b.a||'')?-1:(a.a||'')>(b.a||'')?1:0));k.push(cs.map(c=>pl({c})).join('/'));h.push(cs.map(c=>pl({c},1)).join(''));t.push(cs.map(c=>pl({c})).join(''))}
+ else if(!Array.isArray(p.al)){const a=[p.al,q.al].sort().join('');k.push(a);h.push(a);t.push(a)}
+ else{const a=[p.al.join(''),q.al.join('')].sort();k.push(a.join('/'));h.push(`<span class="hap"><i>${a[0]}</i><i>${a[1]}</i></span>`);t.push(a.join('/'))}});
+ return{k:k.join('|'),h:h.join('<span class="sp"></span>'),t:t.join(' ')}}
+const nm=(l,d)=>(S.names[l]&&S.names[l][d?'d':'r'])||(d?`ознака ${l.toUpperCase()}`:`ознака ${l}`);
+function phen(pairs){const G={};let sx=null;
+ pairs.forEach(([p,q])=>{const add=a=>{if(a){const l=a.toLowerCase();(G[l]=G[l]||[]).push(a)}};
+  if(p.c){sx=[p.c,q.c];add(p.c.a);add(q.c.a)}else if(Array.isArray(p.al)){p.al.forEach(add);q.al.forEach(add)}else{add(p.al);add(q.al)}});
+ let k='',h=[],t=[];GL.forEach(l=>{if(!G[l])return;const d=G[l].some(a=>a!==a.toLowerCase());k+=d?'D':'r';const n=nm(l,d);h.push(esc(n));t.push(n)});
+ let s='';if(sx){const f=sx.some(c=>c.s==='X')?!sx.some(c=>c.s==='Y'):sx.some(c=>c.s==='W');s=f?'♀ ':'♂ ';k=(f?'f':'m')+k;if(!h.length){h=[f?'жіноча стать':'чоловіча стать'];t=[...h]}}
+ return{k,h:s+h.join(', '),t:s+t.join(', ')}}
+const sy=pi=>{const u=PU[pi].find(u=>u.t==='s');if(!u)return['♀','♂'][pi];const het=u.c.some(c=>'YW'.includes(c.s));return u.sys==='XY'?(het?'♂':'♀'):(het?'♀':'♂')};
+const pg=pi=>geno(PU[pi].map(up)).h,pgt=pi=>geno(PU[pi].map(up)).t;
+/* ---------- схеми хромосом ---------- */
+const GC=['#0d8f74','#d9822b','#7a5bd0','#c42b5f'];
+const dsc=p=>p.c?{t:p.c.s,b:p.c.a?[p.c.a]:[]}:{t:'',b:Array.isArray(p.al)?p.al:[p.al]};
+const zg=pr=>pr.map(([p,q])=>[dsc(p),dsc(q)].sort((a,b)=>('YW'.includes(a.t)?1:0)-('YW'.includes(b.t)?1:0)));
+function svgG(groups){let x=2,s='';groups.forEach(g=>{g.forEach(d=>{const h='YW'.includes(d.t)&&d.t?26:46;
+ s+=`<rect x="${x}" y="2" width="12" height="${h}" rx="6" fill="var(--s2)" stroke="currentColor" stroke-width="1.5"/>`;
+ d.b.forEach((a,i)=>{const l=a.toLowerCase(),c=GC[Math.max(0,GL.indexOf(l))%4],y=d.b.length>1?11+i*16:16;s+=`<rect x="${x}" y="${y}" width="12" height="7" fill="${a!==l?c:'none'}" stroke="${c}" stroke-width="1.5"/><text x="${x+15}" y="${y+7}" font-size="11" fill="currentColor">${a}</text>`});
+ if(d.t)s+=`<text x="${x+6}" y="${h+16}" text-anchor="middle" font-size="11" fill="currentColor">${d.t}</text>`;x+=30});x+=8});
+ return`<svg class="vis" viewBox="0 0 ${x} 70" aria-hidden="true">${s}</svg>`}
+/* ---------- побудова решітки ---------- */
+function build(){if(!PA)return{none:1};const GM=PA.map(gams),R=GM[0].filter(g=>S.sel[0].includes(g.key)),C=GM[1].filter(g=>S.sel[1].includes(g.key)),full=R.length===GM[0].length&&C.length===GM[1].length,P={},Gn={};
+ const cells=R.map(r=>C.map(c=>{const pr=r.parts.map((p,i)=>[p,c.parts[i]]);return{pr,g:geno(pr),f:phen(pr),p:r.w*c.w}}));
+ cells.flat().forEach(x=>{(Gn[x.g.k]=Gn[x.g.k]||{h:x.g.h,t:x.g.t,k:x.g.k,p:0}).p+=x.p;const q=P[x.f.k]=P[x.f.k]||{k:x.f.k,h:x.f.h,t:x.f.t,p:0,gs:{}};q.p+=x.p;q.gs[x.g.k]=x.g})
+ const pkk=Object.keys(P).sort();pkk.forEach((k,i)=>P[k].i=i);return{GM,R,C,full,cells,P,pk:pkk,G:Object.values(Gn).sort((a,b)=>a.k<b.k?-1:1)}}
+const hue=i=>(i*53+150)%360;
+function renderP(){[0,1].forEach(i=>{$('#pf'+i).innerHTML=PU[i].length?`${sy(i)} ${pg(i)}${VIS?svgG(PU[i].map(u=>zg([up(u)])[0])):''}`:''});
+ $('#perr').textContent=ERR.join(' · ');$('#rr').hidden=!(PA&&PA[0].some(u=>u.t==='h'))}
+function renderNames(){const sig=GL.join();if(sig===NS)return;NS=sig;
+ $('#names').innerHTML=GL.length?`<span class="fl">Ознаки генів (необов’язково)</span>`+GL.map(l=>`<div class="gene"><span class="lt">${l.toUpperCase()} / ${l}</span><label><small>домінантна (${l.toUpperCase()})</small><input data-n="${l}" data-w="d" value="${esc((S.names[l]||{}).d||'')}"></label><label><small>рецесивна (${l})</small><input data-n="${l}" data-w="r" value="${esc((S.names[l]||{}).r||'')}"></label></div>`).join(''):''}
+function renderGam(B){const el=$('#gam');if(B.none){el.innerHTML=lock('Спершу запишіть правильні генотипи батьків у кроці 2.');return}
+ let h='';[0,1].forEach(pi=>{const all=B.GM[pi],on=all.filter(g=>S.sel[pi].includes(g.key)),off=all.filter(g=>!S.sel[pi].includes(g.key));
+  h+=`<div class="gr"><div class="grt">${sy(pi)} ${pg(pi)} утворює типів гамет: ${all.length}</div><div class="row"><select id="gs${pi}" aria-label="Гамета ${pi+1}"${off.length?'':' disabled'}>${off.map(g=>`<option value="${g.key}">${esc(gl(g))} — ${pc(g.w)}</option>`).join('')||'<option>усі гамети додано</option>'}</select><button class="btn" data-act="add" data-p="${pi}"${off.length?'':' disabled'}>+ Додати до решітки</button><button class="btn o" data-act="addall" data-p="${pi}">Додати всі</button>${on.length?`<button class="btn o" data-act="clr" data-p="${pi}">Очистити</button>`:''}</div>
+  <div class="chips">${on.map(g=>`<button class="chip" data-act="rm" data-p="${pi}" data-k="${g.key}" title="Прибрати гамету">${gl(g,1)}<small>${pc(g.w)} ✕</small>${VIS?svgG(g.parts.map(p=>[dsc(p)])):''}</button>`).join('')||'<span class="empty">Гамети ще не обрано</span>'}</div></div>`});
  el.innerHTML=h}
-function renderAna(B){const el=$('#ana');if(!B.full){el.innerHTML=lock('Аналіз з’явиться, коли обидва набори гамет будуть правильними.');return}
+function renderGrid(B){const el=$('#grid');
+ if(B.none){el.innerHTML='<p class="empty">Решітка з’явиться після введення генотипів і вибору гамет.</p>';return}
+ if(!B.R.length||!B.C.length){el.innerHTML='<p class="empty">Оберіть гамети обох батьків — комірки заповняться автоматично.</p>';return}
+ let h=`<div class="scroll"><table class="pg"><tr><th class="corner">${sy(0)}↓ ${sy(1)}→</th>`+B.C.map(g=>`<th class="gh">${gl(g,1)}${VIS?svgG(g.parts.map(p=>[dsc(p)])):''}<small>${pc(g.w)}</small></th>`).join('')+'</tr>';
+ B.R.forEach((r,i)=>{h+=`<tr><th class="gh">${gl(r,1)}${VIS?svgG(r.parts.map(p=>[dsc(p)])):''}<small>${pc(r.w)}</small></th>`+B.cells[i].map(x=>`<td class="cell" style="--h:${hue(B.P[x.f.k].i)}"><span>${x.g.h}</span>${VIS?svgG(zg(x.pr)):''}<small>${pc(x.p)}</small></td>`).join('')+'</tr>'});
+ h+='</table></div>';
+ h+=B.full?'<div class="leg">'+B.pk.map(k=>`<span><i class="sw" style="--h:${hue(B.P[k].i)}"></i>${B.P[k].h}</span>`).join('')+'</div>':`<p class="err">Додано ${B.R.length} із ${B.GM[0].length} та ${B.C.length} із ${B.GM[1].length} типів гамет. Для повної відповіді додайте всі гамети.</p>`;
+ el.innerHTML=h}
+function renderAna(B){const el=$('#ana');if(B.none||!B.full){el.innerHTML=B.none?'':lock('Таблиці генотипів і фенотипів з’являться, коли будуть додані всі гамети.');return}
  const rg=ratio(B.G.map(x=>x.p)),rp=ratio(B.pk.map(k=>B.P[k].p));
- el.innerHTML=`<div class="scroll"><table class="tb"><tr><th>Генотип</th><th>Частка</th><th>Імовірність</th></tr>${B.G.map(x=>`<tr><td>${x.h}</td><td>${frac(x.p)}</td><td>${pc(x.p)}</td></tr>`).join('')}</table></div><p class="rt">${rg?`Розщеплення за генотипом: <b>${rg}</b>`:''}</p>
- <div class="scroll"><table class="tb"><tr><th aria-label="Обрати"></th><th>Фенотип</th><th>Генотипи</th><th>Частка</th><th>Імовірність</th></tr>${B.pk.map(k=>{const x=B.P[k];return`<tr><td><input type="checkbox" data-k="${k}"${S.pick[k]?' checked':''} aria-label="Обрати фенотип"></td><td><i class="sw" style="--h:${hue(x.i)}"></i>${x.h}</td><td>${Object.values(x.gs).join(', ')}</td><td>${frac(x.p)}</td><td>${pc(x.p)}</td></tr>`}).join('')}</table></div><p class="rt">${rp?`Розщеплення за фенотипом: <b>${rp}</b>. `:''}Позначте фенотипи, що відповідають запитанню задачі, — імовірність порахується у кроці 5.</p>`}
-function law(B){const m=S.mode,r=ratio(B.pk.map(k=>B.P[k].p));
- if(m==='mono')return B.pk.length===1?'Усі нащадки однакові за фенотипом — закон одноманітності гібридів першого покоління (І закон Менделя).':r==='3 : 1'?'Схрещування двох гетерозигот дає розщеплення 3 : 1 за фенотипом і 1 : 2 : 1 за генотипом — ІІ закон Менделя (закон розщеплення).':r==='1 : 1'?'Розщеплення 1 : 1 характерне для аналізуючого схрещування: гетерозигота дає гамети двох типів, рецесивна гомозигота — одного.':'Кожен батько дає гамети з імовірністю, що відповідає його генотипу; решітка показує всі можливі їх поєднання.';
- if(m==='di')return r==='9 : 3 : 3 : 1'?'Розщеплення 9 : 3 : 3 : 1 — ІІІ закон Менделя: гени різних пар розташовані в різних хромосомах і успадковуються незалежно.':r==='1 : 1 : 1 : 1'?'Розщеплення 1 : 1 : 1 : 1 — аналізуюче дигібридне схрещування за незалежного успадкування.':'Гени успадковуються незалежно, тому ймовірність поєднання ознак дорівнює добутку ймовірностей кожної з них.';
- if(m==='link')return`Гени розташовані в одній хромосомі й успадковуються разом (закон зчепленого успадкування Моргана). Кросинговер (${S.r}%) створює рекомбінантні гамети; відстань між генами — ${S.r} морганід (1 морганіда = 1% кросинговеру). За незалежного успадкування було б 9 : 3 : 3 : 1 або 1 : 1 : 1 : 1 — відхилення свідчить про зчеплення.`;
- return nG()?`Ген розташований у ${homo()}-хромосомі. Гетерогаметна стать має один алель (гемізиготність), бо ${het()}-хромосома гена не несе. ${S.sys==='XY'?'Сини отримують X-хромосому лише від матері':'Самки отримують Z-хромосому лише від батька'} — «навхресне» успадкування.`:'Стать визначає поєднання статевих хромосом: гомогаметний батько дає лише одну хромосому, гетерогаметний — два типи гамет, тому ♀ : ♂ = 1 : 1.'}
-function renderSol(B){const el=$('#sol');if(!B.full){el.innerHTML=lock('Розв’язання сформується після правильного визначення гамет.');return}
- const n=nG(),gl_=pi=>`${sym(pi)} ${pgeno(pi)}: `+gam(pi).map(g=>`${gl(g)} (${pc(g.w)})`).join(', ');
- let genes='';for(let i=0;i<n;i++)genes+=`<li>${al(i,'D')} — ${esc(nm(i,1))}; ${al(i,'d')} — ${esc(nm(i,0))}${S.mode==='sex'?` (ген у ${homo()}-хромосомі)`:''}</li>`;
- const pk=B.pk.filter(k=>S.pick[k]),sum=pk.reduce((a,k)=>a+B.P[k].p,0);
- const ans=pk.length?`Імовірність: ${pk.map(k=>B.P[k].h).join(' + ')} = ${pk.map(k=>frac(B.P[k].p)).join(' + ')} = <b>${frac(sum)} = ${pc(sum)}</b>.`:`Розщеплення за фенотипом ${ratio(B.pk.map(k=>B.P[k].p))||'—'}, за генотипом ${ratio(B.G.map(x=>x.p))||'—'}. Позначте у кроці 4 фенотипи, про які питає задача, щоб отримати її відповідь.`;
- el.innerHTML=`<h3>Дано</h3><ul>${genes}</ul>${S.cond?`<p class="cond">${esc(S.cond)}</p>`:''}<p>P: ${sym(0)} ${pgeno(0)} × ${sym(1)} ${pgeno(1)}${S.mode==='link'?`; кросинговер ${S.r}%`:''}</p>
- <h3>Знайти</h3><p>${esc(S.q)||'генотипи та фенотипи нащадків F₁ і імовірність їх появи'}</p>
- <h3>Розв’язання</h3><ol><li>Гамети. ${gl_(0)}; ${gl_(1)}.</li><li>Складаємо решітку Пеннета ${B.R.length}×${B.C.length}: у кожну комірку записуємо поєднання гамети батька й гамети матері.</li>
- <li>Генотипи F₁: ${B.G.map(x=>`${x.h} — ${frac(x.p)}`).join('; ')}.</li><li>Фенотипи F₁: ${B.pk.map(k=>`${B.P[k].h} — ${frac(B.P[k].p)} (${pc(B.P[k].p)})`).join('; ')}.</li><li>${law(B)}</li></ol>
- <h3>Відповідь</h3><p class="ans">${ans}</p><button class="btn o" data-act="copy" id="cp">${ic('copy')} Копіювати розв’язок</button>`}
-function update(){const B=build();S._B=B;renderGam();renderGrid(B);renderAna(B);renderSol(B)}
-function setPre(x){S=fresh(x.m);x.g.forEach((v,i)=>S.g[i]={L:v[0],dom:v[1],rec:v[2]});x.p.forEach((v,i)=>{if(v[0])S.p[i].a=v[0];if(v[1])S.p[i].b=v[1];if(v[2])S.p[i].ph=v[2]});if(x.r!=null)S.r=x.r;S.sexGene=x.sg!==false;S.cond=x.c;S.q=x.q;renderTabs();buildGiven();update()}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
- if(a==='mode'){S=fresh(b.dataset.m,S);renderTabs();buildGiven();update()}
- else if(a==='pre')setPre(PRE[+b.dataset.i]);
- else if(a==='chip'){const s=S.sel[+b.dataset.p],k=b.dataset.k,i=s.indexOf(k);i<0?s.push(k):s.splice(i,1);update()}
- else if(a==='check'){S.checked=true;update()}
- else if(a==='show'){S.sel=[gam(0).map(gk),gam(1).map(gk)];S.checked=true;update()}
- else if(a==='clear'){reset();update()}
- else if(a==='seg'){S.p[+b.dataset.p][b.dataset.f]=b.dataset.v;reset();pars();update()}
- else if(a==='copy'){const t=$('#sol').innerText.replace(/Копіювати розв’язок/,'').trim();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>b.innerHTML=ic('check')+' Скопійовано',()=>b.textContent='Виділіть текст і скопіюйте вручну')}});
-document.addEventListener('change',e=>{const t=e.target;
- if(t.dataset.k){S.pick[t.dataset.k]=t.checked;renderSol(S._B)}
- else if(t.id==='vis'){VIS=t.checked;$('#vl').hidden=!VIS;pars();update()}
- else if(t.id==='sys'){S.sys=t.value;reset();pars();update()}
- else if(t.id==='sg'){S.sexGene=t.checked;reset();buildGiven();update()}});
-document.addEventListener('input',e=>{const t=e.target,id=t.id||'',i=+id.slice(1);
+ el.innerHTML=`<div class="scroll"><table class="tb"><tr><th>Генотип нащадків</th><th>Частка</th><th>Імовірність</th></tr>${B.G.map(x=>`<tr><td>${x.h}</td><td>${frac(x.p)}</td><td>${pc(x.p)}</td></tr>`).join('')}</table></div><p class="rt">${rg?`Розщеплення за генотипом: <b>${rg}</b>`:''}</p>
+ <div class="scroll"><table class="tb"><tr><th aria-label="Обрати"></th><th>Фенотип</th><th>Генотипи</th><th>Частка</th><th>Імовірність</th></tr>${B.pk.map(k=>{const x=B.P[k];return`<tr><td><input type="checkbox" data-k="${k}"${S.pick[k]?' checked':''} aria-label="Обрати фенотип"></td><td><i class="sw" style="--h:${hue(x.i)}"></i>${x.h}</td><td>${Object.values(x.gs).map(g=>g.h).join(', ')}</td><td>${frac(x.p)}</td><td>${pc(x.p)}</td></tr>`}).join('')}</table></div><p class="rt">${rp?`Розщеплення за фенотипом: <b>${rp}</b>. `:''}Позначте фенотипи, про які питає задача, — імовірність порахується у кроці 5.</p>`}
+function law(B){const U=PA[0],hs=U.some(u=>u.t==='s'),hl=U.some(u=>u.t==='h'),ind=U.filter(u=>u.t==='g').length,r=ratio(B.pk.map(k=>B.P[k].p)),o=[];
+ if(hs&&!GL.length)return'Стать визначає поєднання статевих хромосом: гомогаметна стать дає один тип гамет, гетерогаметна — два, тому ♀ : ♂ = 1 : 1.';
+ if(hs)o.push(`Ген розташований у ${U.find(u=>u.t==='s').sys==='XY'?'X':'Z'}-хромосомі: у гетерогаметної статі один алель (гемізиготність), бо Y (W) гена не несе; ознака успадковується «навхрест».`);
+ if(hl)o.push(`Гени розташовані в одній хромосомі й успадковуються разом (закон Моргана). Кросинговер ${S.r}% дає рекомбінантні гамети; відстань між генами — ${S.r} морганід.`);
+ if(!hs&&!hl&&ind===1)o.push(B.pk.length===1?'Усі нащадки однакові — закон одноманітності гібридів першого покоління (І закон Менделя).':r==='3 : 1'?'Розщеплення 3 : 1 за фенотипом і 1 : 2 : 1 за генотипом — ІІ закон Менделя (закон розщеплення).':r==='1 : 1'?'Розщеплення 1 : 1 — аналізуюче схрещування.':'Імовірність кожного генотипу — добуток імовірностей гамет батьків.');
+ if(!hs&&!hl&&ind>=2)o.push(r==='9 : 3 : 3 : 1'?'Розщеплення 9 : 3 : 3 : 1 — ІІІ закон Менделя (незалежне комбінування ознак).':r==='1 : 1 : 1 : 1'?'Розщеплення 1 : 1 : 1 : 1 — аналізуюче дигібридне схрещування.':'Гени успадковуються незалежно: імовірності ознак перемножуються.');
+ if(hs&&ind)o.push('Автосомні й зчеплені зі статтю гени успадковуються незалежно, тому імовірності перемножуються.');return o.join(' ')}
+function renderSol(B){const el=$('#sol');if(B.none||!B.full){el.innerHTML=lock('Розв’язок сформується, коли будуть заповнені генотипи й додані всі гамети.');return}
+ const gl_=pi=>`${sy(pi)} ${pg(pi)}: `+B.GM[pi].map(g=>`${gl(g,1)} (${pc(g.w)})`).join(', ');
+ const genes=GL.map(l=>`<li>${l.toUpperCase()} — ${esc(nm(l,1))}; ${l} — ${esc(nm(l,0))}</li>`).join(''),pk=B.pk.filter(k=>S.pick[k]),sum=pk.reduce((a,k)=>a+B.P[k].p,0);
+ const ans=pk.length?`Імовірність: ${pk.map(k=>B.P[k].h).join(' + ')} = ${pk.map(k=>frac(B.P[k].p)).join(' + ')} = <b>${frac(sum)} = ${pc(sum)}</b>.`:`Розщеплення за фенотипом ${ratio(B.pk.map(k=>B.P[k].p))||'—'}, за генотипом ${ratio(B.G.map(x=>x.p))||'—'}. Позначте у кроці 4 фенотипи, про які питає задача.`;
+ el.innerHTML=`<h3>Дано</h3>${genes?`<ul>${genes}</ul>`:''}${S.cond?`<p class="cond">${esc(S.cond)}</p>`:''}<h3>P</h3><p>${sy(0)} ${pg(0)} × ${sy(1)} ${pg(1)}${PA[0].some(u=>u.t==='h')?`; кросинговер ${S.r}%`:''}</p>
+ <h3>Знайти</h3><p>${esc(S.q)||'генотипи та фенотипи нащадків F₁ та імовірність їх появи'}</p>
+ <h3>Розв’язання</h3><ol><li>Гамети (G). ${gl_(0)}; ${gl_(1)}.</li><li>Решітка Пеннета ${B.R.length}×${B.C.length}: у комірки вносимо поєднання гамет батьків.</li><li>Генотипи F₁: ${B.G.map(x=>`${x.h} — ${frac(x.p)}`).join('; ')}.</li><li>Фенотипи F₁: ${B.pk.map(k=>`${B.P[k].h} — ${frac(B.P[k].p)} (${pc(B.P[k].p)})`).join('; ')}.</li><li>${law(B)}</li></ol>
+ <h3>Відповідь</h3><p class="ans">${ans}</p>`}
+function rest(){const B=build();S._B=B;renderGam(B);renderGrid(B);renderAna(B);renderSol(B)}
+function onGeno(){reset();analyze();renderP();renderNames();rest()}
+function setPre(x){S.cond=x.c;S.q=x.q;S.gt=[...x.gt];S.r=x.r||15;S.names={};for(const l in x.nm)S.names[l]={d:x.nm[l][0],r:x.nm[l][1]};
+ $('#cond').value=S.cond;$('#q').value=S.q;$('#gt0').value=S.gt[0];$('#gt1').value=S.gt[1];$('#r').value=S.r;$('#ro').textContent=S.r+'%';NS=null;onGeno()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act],[data-i]');if(!b)return;const a=b.dataset.act,p=+b.dataset.p;
+ if(b.dataset.i!==undefined&&!a)setPre(PRE[+b.dataset.i]);
+ else if(a==='tok'){S.gt[p]=(S.gt[p]?S.gt[p]+' ':'')+b.dataset.v;$('#gt'+p).value=S.gt[p];onGeno()}
+ else if(a==='clg'){S.gt[p]='';$('#gt'+p).value='';onGeno()}
+ else if(a==='add'){const s=$('#gs'+p);if(s&&s.value&&!S.sel[p].includes(s.value))S.sel[p].push(s.value);rest()}
+ else if(a==='addall'){S.sel[p]=S._B.GM[p].map(g=>g.key);rest()}
+ else if(a==='clr'){S.sel[p]=[];rest()}
+ else if(a==='rm'){S.sel[p]=S.sel[p].filter(k=>k!==b.dataset.k);rest()}
+
+ else if(a==='copy'){const t=$('#sol').innerText.trim();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>b.innerHTML=ic('check')+' Скопійовано',()=>b.textContent='Виділіть текст вручну')}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.k&&t.type==='checkbox'){S.pick[t.dataset.k]=t.checked;renderSol(S._B)}else if(t.id==='vis'){VIS=t.checked;$('#vl').hidden=!VIS;renderP();rest()}});
+document.addEventListener('input',e=>{const t=e.target,id=t.id;
  if(id==='cond'){S.cond=t.value;renderSol(S._B)}else if(id==='q'){S.q=t.value;renderSol(S._B)}
- else if(id==='r'){S.r=+t.value;$('#ro').textContent=S.r+'%';update()}
- else if(/^L\d$/.test(id)){const v=t.value.trim();if(/^\p{L}$/u.test(v)){const o=S.g[1-i];if(!o||nG()<2||o.L.toLowerCase()!==v.toLowerCase()){S.g[i].L=v;pars();update()}}}
- else if(/^d\d$/.test(id)){S.g[i].dom=t.value;update()}else if(/^e\d$/.test(id)){S.g[i].rec=t.value;update()}});
-setPre(PRE[0]);
+ else if(id==='gt0'||id==='gt1'){S.gt[+id[2]]=t.value;onGeno()}
+ else if(id==='r'){S.r=+t.value;$('#ro').textContent=S.r+'%';reset();rest()}
+ else if(t.dataset.n){(S.names[t.dataset.n]=S.names[t.dataset.n]||{})[t.dataset.w]=t.value;rest()}});
+$('#pre').innerHTML='Приклади задач:'+PRE.map((x,i)=>`<button data-i="${i}">${x.n}</button>`).join('');
+$('#pars').innerHTML=[0,1].map(i=>`<div class="par"><div class="pt">Особина ${i+1} (P${i+1})</div><label class="fl" for="gt${i}" style="margin-top:0">Генотип</label><input id="gt${i}" autocomplete="off" spellcheck="false" placeholder="наприклад: Aa або AB/ab або XDXd"><div class="tks">${TOK.map(v=>`<button class="tk" data-act="tok" data-p="${i}" data-v="${v}">${v}</button>`).join('')}<button class="tk" data-act="clg" data-p="${i}">очистити</button></div><div class="pf" id="pf${i}"></div></div>`).join('');
+setPre(PRE[1]);
 </script></body></html>
